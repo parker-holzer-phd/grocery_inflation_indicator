@@ -1,0 +1,615 @@
+{
+  "start_year": 1999,
+  "end_year": 2026,
+  "analysis_start": "2000-01-01",
+  "geography": "U.S. city average",
+  "seasonal_adjustment": "Not seasonally adjusted",
+  "price_definition_source": "https://www.bls.gov/cpi/additional-resources/average-price-publication-list.htm",
+  "index_definition_source": "https://download.bls.gov/pub/time.series/cu/cu.series",
+  "series": [
+    {
+      "series_id": "APU0000708111",
+      "name": "Eggs, Grade A, large",
+      "kind": "average_price",
+      "unit": "USD per dozen",
+      "related_series_id": "CUUR0000SEFH",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "APU0000709112",
+      "name": "Milk, fresh, whole, fortified",
+      "kind": "average_price",
+      "unit": "USD per gallon",
+      "related_series_id": "CUUR0000SS09011",
+      "grocery_group": "Dairy and related products"
+    },
+    {
+      "series_id": "APU0000702111",
+      "name": "Bread, white, pan",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS02011",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "APU0000701312",
+      "name": "Rice, white, long grain, uncooked",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS01031",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "APU0000701111",
+      "name": "Flour, white, all purpose",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFA01",
+      "notes": "Related CPI also includes prepared flour mixes; not an exact product match.",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "APU0000706111",
+      "name": "Chicken, fresh, whole",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS06011",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "APU0000703112",
+      "name": "Ground beef, 100% beef",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFC01",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "APU0000711211",
+      "name": "Bananas",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFK02",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "APU0000711111",
+      "name": "Apples, Red Delicious",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFK01",
+      "notes": "Historical series; last published October 2017. Retained for exploration, without splicing a replacement. Definition also documented at https://fred.stlouisfed.org/series/APU0000711111",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "APU0000712112",
+      "name": "Potatoes, white",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFL01",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "APU0000717311",
+      "name": "Coffee, 100%, ground roast, all sizes",
+      "kind": "average_price",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS17031",
+      "grocery_group": "Nonalcoholic beverages and beverage materials"
+    },
+    {
+      "series_id": "APU0000701322",
+      "name": "Spaghetti and macaroni",
+      "kind": "average_price",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFA03",
+      "notes": "Related CPI covers rice, pasta, cornmeal; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000702212",
+      "name": "Bread, whole wheat, pan",
+      "kind": "average_price",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS02021",
+      "notes": "Related CPI covers bread other than white; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000702421",
+      "name": "Cookies, chocolate chip",
+      "kind": "average_price",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS02042",
+      "notes": "Related CPI covers cookies; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000704111",
+      "name": "Bacon, sliced",
+      "kind": "average_price",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS04011",
+      "notes": "Related CPI covers bacon and related products; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000704212",
+      "name": "Chops, boneless",
+      "kind": "average_price",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFD03",
+      "notes": "Related CPI covers pork chops; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000704312",
+      "name": "Ham, boneless, excluding canned",
+      "kind": "average_price",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS04031",
+      "notes": "Related CPI covers ham, excluding canned; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000706311",
+      "name": "Turkey, frozen, whole",
+      "kind": "average_price",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFF02",
+      "notes": "Related CPI covers other uncooked poultry including turkey; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000707111",
+      "name": "Tuna, light, chunk",
+      "kind": "average_price",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS07011",
+      "notes": "Related CPI covers shelf stable fish and seafood; product coverage may differ. BLS publication inventory flags this dollar-price series as historical (not published for more than five years)."
+    },
+    {
+      "series_id": "APU0000710212",
+      "name": "Cheddar cheese, natural",
+      "kind": "average_price",
+      "grocery_group": "Dairy and related products",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFJ02",
+      "notes": "Related CPI covers cheese and related products; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000710411",
+      "name": "Ice cream, prepackaged, bulk, regular",
+      "kind": "average_price",
+      "grocery_group": "Dairy and related products",
+      "unit": "USD per half gallon",
+      "related_series_id": "CUUR0000SEFJ03",
+      "notes": "Related CPI covers ice cream and related products; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000FJ4101",
+      "name": "Yogurt",
+      "kind": "average_price",
+      "grocery_group": "Dairy and related products",
+      "unit": "USD per 8 ounces",
+      "related_series_id": "CUUR0000SEFJ04",
+      "notes": "Related CPI covers other dairy and related products; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000FJ1101",
+      "name": "Milk, low-fat, reduced fat, skim, gallon container",
+      "kind": "average_price",
+      "grocery_group": "Dairy and related products",
+      "unit": "USD per gallon",
+      "related_series_id": "CUUR0000SS09021",
+      "notes": "Related CPI covers fresh milk other than whole; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000711311",
+      "name": "Oranges, Navel",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS11031",
+      "notes": "Related CPI covers oranges, including tangerines; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000711412",
+      "name": "Lemons",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFK03",
+      "notes": "Related CPI covers citrus fruits; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000711415",
+      "name": "Strawberries, dry pint",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per 12 ounces",
+      "related_series_id": "CUUR0000SEFK04",
+      "notes": "Related CPI covers other fresh fruits; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000712211",
+      "name": "Lettuce, iceberg",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFL02",
+      "notes": "Related CPI covers lettuce; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000712311",
+      "name": "Tomatoes, field grown",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFL03",
+      "notes": "Related CPI covers tomatoes; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000712412",
+      "name": "Broccoli",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFL04",
+      "notes": "Related CPI covers other fresh vegetables; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000714233",
+      "name": "Beans, dried, any type, all sizes",
+      "kind": "average_price",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS14022",
+      "notes": "Related CPI covers dried beans, peas, and lentils; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000715211",
+      "name": "Sugar, white, all sizes",
+      "kind": "average_price",
+      "grocery_group": "Other food at home",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SEFR01",
+      "notes": "Related CPI covers sugar and sugar substitutes; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000FS1101",
+      "name": "Butter, in sticks",
+      "kind": "average_price",
+      "grocery_group": "Other food at home",
+      "unit": "USD per pound",
+      "related_series_id": "CUUR0000SS10011",
+      "notes": "Related CPI covers butter; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000718311",
+      "name": "Potato chips",
+      "kind": "average_price",
+      "grocery_group": "Other food at home",
+      "unit": "USD per 16 ounces",
+      "related_series_id": "CUUR0000SEFT03",
+      "notes": "Related CPI covers snacks; product coverage may differ."
+    },
+    {
+      "series_id": "APU0000713111",
+      "name": "Orange juice, frozen concentrate, 12 oz. can",
+      "kind": "average_price",
+      "grocery_group": "Nonalcoholic beverages and beverage materials",
+      "unit": "USD per 16 fluid ounces (473.2 mL)",
+      "related_series_id": "CUUR0000SEFN02",
+      "notes": "Related CPI covers frozen noncarbonated juices and drinks; product coverage may differ. BLS quotes the frozen concentrate on a 16-fluid-ounce basis; no dilution or unit conversion is applied."
+    },
+    {
+      "series_id": "APU0000FN1101",
+      "name": "All soft drinks, 2 liter",
+      "kind": "average_price",
+      "grocery_group": "Nonalcoholic beverages and beverage materials",
+      "unit": "USD per 2 liters",
+      "related_series_id": "CUUR0000SEFN01",
+      "notes": "Related CPI covers carbonated drinks; product coverage may differ."
+    },
+    {
+      "series_id": "CUUR0000SAF11",
+      "name": "Food at home",
+      "kind": "benchmark",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Benchmarks"
+    },
+    {
+      "series_id": "CUUR0000SA0",
+      "name": "All items",
+      "kind": "benchmark",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Benchmarks"
+    },
+    {
+      "series_id": "CUUR0000SEFH",
+      "name": "Eggs",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "CUUR0000SS09011",
+      "name": "Fresh whole milk",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Dairy and related products"
+    },
+    {
+      "series_id": "CUUR0000SS02011",
+      "name": "White bread",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "CUUR0000SS01031",
+      "name": "Rice",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "December 1997=100",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "CUUR0000SEFA01",
+      "name": "Flour and prepared flour mixes",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Cereals and bakery products"
+    },
+    {
+      "series_id": "CUUR0000SS06011",
+      "name": "Fresh whole chicken",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "CUUR0000SEFC01",
+      "name": "Uncooked ground beef",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Meats, poultry, fish, and eggs"
+    },
+    {
+      "series_id": "CUUR0000SEFK02",
+      "name": "Bananas",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "CUUR0000SEFK01",
+      "name": "Apples",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "notes": "CPI covers apples broadly, whereas the historical dollar-price series covers Red Delicious.",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "CUUR0000SEFL01",
+      "name": "Potatoes",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Fruits and vegetables"
+    },
+    {
+      "series_id": "CUUR0000SS17031",
+      "name": "Roasted coffee",
+      "kind": "item_cpi",
+      "unit": "index",
+      "base_period": "1982-84=100",
+      "grocery_group": "Nonalcoholic beverages and beverage materials"
+    },
+    {
+      "series_id": "CUUR0000SEFA03",
+      "name": "Rice, pasta, cornmeal",
+      "kind": "item_cpi",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS02021",
+      "name": "Bread other than white",
+      "kind": "item_cpi",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS02042",
+      "name": "Cookies",
+      "kind": "item_cpi",
+      "grocery_group": "Cereals and bakery products",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS04011",
+      "name": "Bacon and related products",
+      "kind": "item_cpi",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFD03",
+      "name": "Pork chops",
+      "kind": "item_cpi",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS04031",
+      "name": "Ham, excluding canned",
+      "kind": "item_cpi",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFF02",
+      "name": "Other uncooked poultry including turkey",
+      "kind": "item_cpi",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SS07011",
+      "name": "Shelf stable fish and seafood",
+      "kind": "item_cpi",
+      "grocery_group": "Meats, poultry, fish, and eggs",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFJ02",
+      "name": "Cheese and related products",
+      "kind": "item_cpi",
+      "grocery_group": "Dairy and related products",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFJ03",
+      "name": "Ice cream and related products",
+      "kind": "item_cpi",
+      "grocery_group": "Dairy and related products",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFJ04",
+      "name": "Other dairy and related products",
+      "kind": "item_cpi",
+      "grocery_group": "Dairy and related products",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SS09021",
+      "name": "Fresh milk other than whole",
+      "kind": "item_cpi",
+      "grocery_group": "Dairy and related products",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SS11031",
+      "name": "Oranges, including tangerines",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFK03",
+      "name": "Citrus fruits",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SEFK04",
+      "name": "Other fresh fruits",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SEFL02",
+      "name": "Lettuce",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFL03",
+      "name": "Tomatoes",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFL04",
+      "name": "Other fresh vegetables",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS14022",
+      "name": "Dried beans, peas, and lentils",
+      "kind": "item_cpi",
+      "grocery_group": "Fruits and vegetables",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SEFR01",
+      "name": "Sugar and sugar substitutes",
+      "kind": "item_cpi",
+      "grocery_group": "Other food at home",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SS10011",
+      "name": "Butter",
+      "kind": "item_cpi",
+      "grocery_group": "Other food at home",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFT03",
+      "name": "Snacks",
+      "kind": "item_cpi",
+      "grocery_group": "Other food at home",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    },
+    {
+      "series_id": "CUUR0000SEFN02",
+      "name": "Frozen noncarbonated juices and drinks",
+      "kind": "item_cpi",
+      "grocery_group": "Nonalcoholic beverages and beverage materials",
+      "unit": "index",
+      "base_period": "December 1997=100"
+    },
+    {
+      "series_id": "CUUR0000SEFN01",
+      "name": "Carbonated drinks",
+      "kind": "item_cpi",
+      "grocery_group": "Nonalcoholic beverages and beverage materials",
+      "unit": "index",
+      "base_period": "1982-84=100"
+    }
+  ],
+  "inventory_notes": "Curated expansion across all six major food-at-home groups. Includes historical and recently introduced products without coverage filtering; not the entire BLS catalog. Grocery groups follow CPI classifications (including butter under other food and dried beans under fruits and vegetables)."
+}

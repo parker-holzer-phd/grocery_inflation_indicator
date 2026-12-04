@@ -1,0 +1,378 @@
+GROCERY PRICE DATA: RETRIEVAL AND REPRODUCTION
+
+Repository note
+---------------
+Start with README.md when using a fresh clone. This guide records the original
+local run, including snapshot paths that are excluded from Git. Download your
+own data before using the offline commands below. Downloaded data, generated
+figures, and local executed notebook backups stay on your machine; the shared
+notebook has its outputs cleared.
+
+Scope
+-----
+The retrieval pipeline performs downloads and basic integrity checks only.
+The accompanying data_exploration.ipynb adds code cells for inspecting definitions,
+provenance, coverage, gaps, descriptive statistics, and price-level plots. The
+preparation pipeline now applies the requested 20% missingness cutoff and linear
+interpolation to retained grocery products, with missing edge prices left alone.
+The notebook now calculates year-over-year inflation for retained products and
+both CPI benchmarks, then ranks historical tracking accuracy using mean absolute
+error against food-at-home CPI. No correlation scores, model fitting, or train/test
+splits have been produced. This preparation policy supersedes the initial plan's stricter
+coverage rule and its no-imputation policy for the prepared analysis tables only.
+
+The expanded inventory contains 35 grocery products, 35 related CPI item indexes,
+and the food-at-home and all-items CPI benchmarks. Products span all six major
+food-at-home groups: cereals and bakery; meats, poultry, fish, and eggs; dairy;
+fruits and vegetables; nonalcoholic beverages; and other food at home.
+It is not the complete BLS food-series catalog. All series are monthly,
+not seasonally adjusted, U.S. city averages. Configuration and definitions are
+in config/series.json. Product/category mappings are related measures, not
+guarantees of identical product coverage.
+
+Environment
+-----------
+The local environment is .venv/, created with CPython 3.14.0. The exact version
+is recorded in .python-version and the raw download manifest. Retrieval requires
+no third-party packages: that script uses only Python's standard library.
+requirements.txt records the retrieval dependencies. Notebook dependencies and
+their exact installed versions are saved separately in requirements-exploration.txt.
+
+To recreate the environment, use CPython 3.14.0 and run from this folder:
+
+    python3 -m venv .venv
+    .venv/bin/python --version
+
+The virtual environment itself is machine-specific and should be recreated,
+rather than copied between machines. Activation is optional; commands below
+invoke its interpreter directly.
+
+Explore these files
+-------------------
+data/processed/monthly_wide.csv
+    One row per month; one column per BLS series ID. Convenient for a spreadsheet
+    or notebook. Values are original dollar prices or index levels, not rates.
+
+data/processed/monthly_long.csv
+    One row per series/month, including readable names, units, source value,
+    missingness status, source footnotes, and source response filename.
+
+data/processed/series_metadata.csv
+    Series definitions, units, index base periods, related series, geography,
+    adjustment status, and source links. Rice CPI has a different base period
+    from the other indexes; raw index levels are not directly comparable prices.
+
+data/processed/coverage.csv
+    First/last numeric observation and counts of observed and missing months.
+    Coverage is reported across the full saved calendar, including the lead-in
+    year and the period after a historical series ends. No candidates are dropped.
+
+data/processed/retrieval_summary.json
+    Snapshot location, row counts, calendar bounds, and transformation policy.
+
+data/raw/bls/20261204T215036709055Z/
+    Untouched API responses, exact JSON request bodies, a frozen copy of the
+    series configuration, and manifest.json. The manifest records retrieval
+    timestamps, HTTP headers, Python/platform details, API messages, and SHA-256
+    hashes of the configuration, script, requests, and responses.
+
+The saved calendar runs from January 1999 through October 2026 (334 months).
+The year 1999 is lead-in data for the planned January 2000 analysis start.
+There are 72 series, 24,048 series/month rows, and 22,323 numeric observations.
+The calendar endpoint comes from the latest numeric observation in the snapshot;
+individual series may end earlier. No common-coverage sample was imposed.
+
+Missing values and footnotes
+---------------------------
+Blank numeric cells are missing values, never zero. Nothing was interpolated,
+forward filled, seasonally adjusted, rebased, or spliced.
+
+The long table distinguishes:
+    observed        A numeric value was returned by BLS.
+    source_missing  BLS explicitly returned a missing-value marker.
+    not_returned    No monthly record was returned for this series/date.
+
+raw_value preserves explicit source markers, and footnotes_json preserves each
+nonempty BLS footnote as JSON. not_returned is not an inferred explanation for
+a gap: it can include nonpublication or dates beyond a series' last publication.
+Consult the response and its top-level API messages for source context.
+
+The snapshot has 70 explicit missing records and 1,655 calendar cells without
+returned records. BLS marks October 2025 as unavailable due to the lapse in
+appropriations. Red Delicious apple dollar prices stop in October 2017; that
+historical series remains in the tables. Other series also have gaps; consult
+coverage.csv and the long table before selecting a sample.
+
+Exact offline reproduction (no network)
+--------------------------------------
+To regenerate the delivered CSVs and summary from the frozen snapshot:
+
+    .venv/bin/python src/retrieve_data.py --snapshot data/raw/bls/20261204T215036709055Z
+
+This uses the snapshot's configuration, verifies request/response checksums,
+and rebuilds data/processed/. Raw files are not modified. To keep a separate
+output directory instead:
+
+    .venv/bin/python src/retrieve_data.py --snapshot data/raw/bls/20261204T215036709055Z --output /tmp/grocery-data-rebuild
+
+A new live download
+-------------------
+To retrieve the configured series again through Python:
+
+    .venv/bin/python src/retrieve_data.py --download
+
+This creates a new timestamped directory under data/raw/bls/ and rebuilds
+data/processed/. Existing raw snapshots are preserved. New downloads can differ
+because BLS may revise data; use the saved snapshot for exact reproduction.
+
+The request years are fixed in config/series.json (1999 through 2026). Edit that
+configuration deliberately to extend the retrieval horizon or change inventory.
+The unauthenticated API is queried in three chunks of at most ten years each,
+with each chunk split into batches of at most 25 series (nine requests total). No API key is required. No automatic retries
+consume extra requests. An incomplete or failed download is marked incomplete
+and will not produce tables; it can be inspected before making a new download.
+
+HTTPS verification remains enabled. On this Mac the script uses the trusted
+/etc/ssl/cert.pem bundle because Python's default CA file was absent. On other
+systems it falls back to Python's default trust store. A custom trusted bundle
+can be provided through --ca-file. This does not change the data requests.
+
+Source references
+-----------------
+API documentation:
+https://www.bls.gov/developers/api_signature_v2.htm
+Average-price definitions:
+https://www.bls.gov/cpi/additional-resources/average-price-publication-list.htm
+Average-price methodology and limitations:
+https://www.bls.gov/cpi/factsheets/average-prices.htm
+CPI series definitions and index bases:
+https://download.bls.gov/pub/time.series/cu/cu.series
+Historical Red Delicious apple definition:
+https://fred.stlouisfed.org/series/APU0000711111
+
+Integrity checks
+----------------
+The script checks API success, expected series identities, requested year bounds,
+duplicate series/months, finite positive numeric values, and whether each series
+has at least one numeric observation. Nonmonthly records would be excluded from
+the exploration tables and remain in the raw responses. Missing values are
+retained and counted. An independent offline rebuild was compared byte for byte
+with all five delivered processed files.
+
+The source tables remain unchanged and available for exploration. Prepared
+analysis tables are documented below.
+
+Exploration notebook
+--------------------
+Install the exact notebook environment into the existing virtual environment:
+
+    .venv/bin/python -m pip install -r requirements-exploration.txt
+
+Open data_exploration.ipynb in your notebook editor and select .venv/bin/python
+as its kernel. Run all cells in order. Edit START, END, GROCERY_GROUP, SELECTED_SERIES, and
+INSPECT_MONTH to browse different windows and original source records.
+
+To execute every cell from the command line and save the notebook outputs:
+
+    .venv/bin/python src/run_notebook.py
+
+The runner uses the interpreter that invoked it and a temporary kernel definition,
+so no global kernel registration is required. It saves notebook outputs and the
+configured chart exports under figures/; it does not change or download data. The notebook reads data/processed/, computes
+the configured preparation in memory, and checks
+the raw snapshot referenced there. To return to the expanded snapshot after a
+fresh download, first use the offline retrieval command above.
+
+requirements-exploration.in lists the top-level packages used to build the pinned
+environment. Use requirements-exploration.txt for reproduction; reinstalling the
+unpinned .in file may select newer versions. The lock reflects CPython 3.14.0 on
+this Mac; native wheels and OS-specific dependencies can differ on other systems.
+
+Expanded inventory notes
+------------------------
+The price-series counts by group are:
+    Cereals and bakery products                         6
+    Meats, poultry, fish, and eggs                       8
+    Dairy and related products                          5
+    Fruits and vegetables                              10
+    Nonalcoholic beverages and beverage materials        3
+    Other food at home                                  3
+
+These are curated products, not a complete catalog. Group assignments use CPI
+classifications; dried beans fall under fruits and vegetables, and butter falls
+under other food at home. grocery_group is available in series_metadata.csv.
+Related CPI categories can cover more than an individual priced product; mapping
+notes identify this distinction. They do not constitute separate independent
+product candidates when several products share a category.
+
+The notebook shows products by group and includes a GROCERY_GROUP control.
+The source coverage map focuses on dollar-price products; item CPI and benchmark
+coverage remain in the coverage tables. The source inventory preserves all
+products; subsequent analysis plots use the retained, interpolated products.
+
+The original 24-series snapshot is preserved at:
+    data/raw/bls/20261204T212145752779Z/
+
+The updated retrieval script can still rebuild that original snapshot, including
+its original metadata schema. To inspect it without overwriting the expanded data:
+
+    .venv/bin/python src/retrieve_data.py --snapshot data/raw/bls/20261204T212145752779Z --output /tmp/grocery-original-rebuild
+
+The expanded snapshot manifest documents a unit-description clarification for
+orange juice made while preparing this expansion. It preserves the initial
+configuration in series.initial.json and its hash, together with the finalized
+configuration and hash. All downloaded BLS response bytes remain unchanged.
+
+Analysis preparation: 20% missingness and interpolation
+------------------------------------------------------
+Run the reproducible preparation step with the notebook environment:
+
+    .venv/bin/python src/prepare_analysis.py
+
+Its settings are saved in config/preparation.json. Missingness is evaluated over
+January 2000 through October 2026 (322 calendar months for the current snapshot),
+using both source_missing and not_returned as missing. The 1999 lead-in remains
+available in the original source tables but is outside this prepared window.
+Missingness is calculated before any interpolation, without rounding the cutoff.
+Products with more than 20% missing are excluded; exactly 20% is retained.
+
+The result retains 27 of the 35 products and removes these eight:
+    Apples, Red Delicious
+    Turkey, frozen, whole
+    Tuna, light, chunk
+    Yogurt
+    Milk, low-fat, reduced fat, skim, gallon container
+    Broccoli
+    Butter, in sticks
+    All soft drinks, 2 liter
+
+For retained products, the script fills 220 interior prices using linear
+interpolation over equally spaced months. It preserves every observed price.
+No maximum gap length is imposed: all interior gaps in retained products are
+filled as requested. Nine unbracketed edge prices remain missing, as selected:
+    Whole-wheat bread: June through October 2026 (5)
+    Navel oranges: October 2026 (1)
+    Frozen orange-juice concentrate: August through October 2026 (3)
+No leading or trailing gaps are carried forward, carried backward, or extrapolated.
+
+Prepared outputs (separate from data/processed/ and data/raw/):
+    data/analysis/grocery_prices.csv
+        Wide monthly table containing only the 27 retained grocery products.
+    data/analysis/grocery_prices_long.csv
+        Retained product/month rows with observed_price, prepared price, original
+        source_status, is_interpolated, preparation_status, and bracketing observed
+        dates. Source footnotes and raw source values remain available here.
+    data/analysis/product_missingness.csv
+        All 35 products, their original missingness, retention decisions,
+        interpolation counts, and remaining missing counts. Remaining missing
+        counts for excluded products are blank because no preparation was applied.
+    data/analysis/excluded_products.csv
+        The eight excluded products and their original missingness counts.
+    data/analysis/retained_products.csv
+        Definitions and related CPI references for the retained products only.
+    data/analysis/related_item_indexes.csv
+        Related CPI series for retained products, without imputation.
+    data/analysis/benchmark_indexes.csv
+        Food-at-home and all-items CPI, as published, without imputation.
+    data/analysis/preparation_manifest.json
+        Exact settings, source snapshot, script/input/output hashes, package
+        versions, window, counts, and interpolation policy.
+
+To reproduce the exact current prepared dataset, first rebuild the expanded
+source snapshot with the offline retrieval command above, then run preparation.
+A fresh source download may change missingness and exclusions. Preparation itself
+never accesses the network. To write a separate result for comparison:
+
+    .venv/bin/python src/prepare_analysis.py --output /tmp/grocery-preparation-rebuild
+
+The notebook uses the same Python preparation function in memory. Its source
+inventory and coverage plots show all downloaded products for audit purposes;
+the later product browser and grouped plots exclude removed products, use the
+prepared values, and mark interpolated prices in orange. START, END, and
+GROCERY_GROUP change displays; edit config/preparation.json to change the window
+used for preparation and exclusion decisions.
+
+Checks for cutoff semantics, equal-month interpolation, unchanged observations,
+and unfilled edge gaps can be rerun with:
+
+    .venv/bin/python -m unittest discover -s tests -v
+
+Notebook section 10: year-over-year inflation
+--------------------------------------------
+The next notebook section calculates 100 * (level[t] / level[t-12] - 1) for each
+retained product price and both CPI benchmarks. The rate is a percent change from
+the same calendar month a year earlier, not a monthly or annual-average change.
+
+The full calculated tables available in the notebook are:
+    product_inflation_yoy             Rates for all 27 retained products.
+    cpi_inflation_yoy                 Food-at-home and all-items CPI rates.
+    yoy_uses_interpolated_price       True if either price endpoint was imputed;
+                                     missing if the rate itself is unavailable.
+    inflation_availability           Available-rate counts and endpoint flags.
+
+Calculations use the complete prepared calendar before display date/group
+filters. Because the prepared sample starts in January 2000, the first twelve
+months have no annual rate. The raw 1999 lead-in has not been folded into the
+prepared price sample; the first possible annual rate is January 2001.
+
+Missing endpoints remain missing, with no automatic forward filling. A missing
+intermediate month does not invalidate a calculation if both endpoints exist.
+The missing October 2025 CPI observation therefore leaves annual CPI changes
+missing in October 2025 and October 2026. Price edge gaps remain unfilled.
+
+The section includes a recent-rate table, an availability audit, a selected-product
+comparison with both CPI benchmarks, and group panels comparing each product with
+food-at-home inflation. Orange points flag rates using an interpolated endpoint.
+Calculation checks cover a known 4% example and missing-numerator/denominator
+behavior. No correlations, candidate rankings, or fitted models are computed.
+The calculations are saved as executable notebook cells; they do not overwrite
+source or prepared data files. Rerun the notebook with src/run_notebook.py using
+the virtual environment as documented above.
+
+Notebook section 11: mean absolute error against grocery CPI
+-----------------------------------------------------------
+The next notebook section scores each retained product using the average absolute
+difference between its year-over-year inflation rate and food-at-home CPI
+inflation. Scores are in percentage points; lower is better. Each month has equal
+weight, and no rescaling or fitted calibration is applied.
+
+Every product is evaluated over one identical set of months where all retained
+product rates and the grocery benchmark are available. This avoids comparing
+products over different historical conditions. Unavailable rates remain missing;
+no further interpolation is introduced. The section uses the full prepared
+history, independently of the START, END, and GROCERY_GROUP display controls.
+
+The calculations remain accessible in the notebook as:
+    mae_common_months       Boolean mask of eligible shared calendar months.
+    mae_absolute_errors     Absolute errors by common month and retained product.
+    mae_scores              Mean absolute error for each product, without rounding.
+    mae_results             Ranked table with names, groups, MAE, identical sample
+                            sizes, and interpolation flag counts/percentages.
+
+Ranking uses unrounded scores. Exact ties share the lowest occupied rank, and
+names provide a deterministic display order. The full ranking and horizontal
+score chart highlight eggs, and a generated readout reports the lowest historical
+MAE and eggs' rank and score. All-items CPI is not the target in this section.
+
+The notebook checks the metric against a hand-calculated example, verifies the
+shared-month exclusions, and independently checks every real-data score. This is
+a retrospective full-sample ranking among the products tested, not a forecast or
+held-out validation result. Future reliability, time-period stability,
+interpolation sensitivity, and statistical uncertainty remain separate work.
+The section saves calculations and plots as notebook cells and outputs; source
+and prepared data files remain unchanged.
+
+Saved banana and egg inflation chart
+------------------------------------
+The banana/egg comparison cell in section 10 saves:
+    figures/bananas_eggs_inflation.png
+
+This standalone 300 dpi PNG is a 2-by-1 grid: bananas versus food-at-home CPI
+on top, and eggs versus food-at-home CPI below. Both panels show year-over-year
+inflation, share the date axis, and use separate vertical scales. CPI gaps remain
+missing. The chart uses prepared prices and the notebook's START and END display
+controls, preserving available history for these two products.
+It does not restrict the trend to the shorter all-product MAE comparison period.
+The legend is in the upper right and chart text is enlarged. Rerun the notebook
+or this cell to reproduce the file. The figures directory is created as needed.
+The existing MAE chart export is also preserved at figures/mae_ranking.png.

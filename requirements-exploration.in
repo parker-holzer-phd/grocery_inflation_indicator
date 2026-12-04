@@ -1,0 +1,6 @@
+# Notebook tools; exact resolved versions are saved in requirements-exploration.txt.
+pandas
+matplotlib
+ipykernel
+nbclient
+nbformat

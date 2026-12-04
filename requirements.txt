@@ -1,0 +1,2 @@
+# No third-party packages are required. Retrieval uses Python's standard library.
+# The initial retrieval was run with CPython 3.14.0.
